@@ -24,8 +24,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Hemanth — Web Developer & Designer",
-  description: "Portfolio of Hemanth, a freelance web developer and designer.",
+  title: "Hemanth — Freelance Web App & Mobile App Developer",
+  description:
+    "Portfolio of Hemanth, a freelance web app and mobile app developer building React and Next.js web apps, Flutter Android/iOS apps, and IoT solutions.",
 };
 
 export default function RootLayout({
@@ -36,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased [color-scheme:dark]`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full min-w-0 flex flex-col [overflow-wrap:break-word] [&_button]:touch-manipulation [&_a]:touch-manipulation [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-accent">
         <SmoothScrollProvider />
         <LoadingScreen />
         {children}

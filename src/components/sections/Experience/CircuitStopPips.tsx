@@ -24,7 +24,7 @@ export function CircuitStopPips({ activeIndex, onSelectStop }: CircuitStopPipsPr
               aria-label={`Jump to ${stop.corner}`}
               aria-current={activeIndex === i ? "step" : undefined}
               onClick={() => onSelectStop(i)}
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-border font-mono text-[0.6rem] text-muted transition-colors duration-300 hover:border-accent/50 hover:text-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=visited]:border-accent/50 data-[state=visited]:text-accent/70 data-[state=active]:border-accent data-[state=active]:bg-accent data-[state=active]:text-background"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border font-mono text-[0.6rem] text-muted transition-colors duration-300 hover:border-accent/50 hover:text-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=visited]:border-accent/50 data-[state=visited]:text-accent/70 data-[state=active]:border-accent data-[state=active]:bg-accent data-[state=active]:text-background"
             >
               {i + 1}
             </button>

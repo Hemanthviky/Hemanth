@@ -13,7 +13,7 @@ const ACHIEVEMENTS_HREF = "/achievements";
  * inside the desktop fixed-height column it resolves to no movement. */
 export function HudTopBar() {
   return (
-    <header className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-4 border-b border-border/70 bg-background/80 px-5 py-4 backdrop-blur-md md:px-8">
+    <header className="sticky top-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-border/70 bg-background/80 px-5 py-4 backdrop-blur-md md:px-8">
       <div className="flex items-center gap-4 md:gap-6">
         <Link href="/" className="flex select-none items-center" aria-label="Hemanth — home">
           <span className="text-[1.15rem] font-black leading-none tracking-tight text-foreground">Hemanth</span>
@@ -27,7 +27,7 @@ export function HudTopBar() {
         </p>
       </div>
 
-      <nav aria-label="Site" className="hidden items-center gap-1 lg:flex">
+      <nav aria-label="Site" className="order-3 flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto">
         {NAV_LINKS.map((link) => {
           const isCurrent = link.href === ACHIEVEMENTS_HREF;
           return (
@@ -53,8 +53,8 @@ export function HudTopBar() {
           aria-hidden
           className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
         />
-        <span className="hidden sm:inline">Exit</span>
-        <kbd className="rounded-sm border border-border bg-background px-1.5 py-0.5 text-[0.55rem] not-italic text-muted">
+        <span className="inline">Exit</span>
+        <kbd className="hidden lg:inline rounded-sm border border-border bg-background px-1.5 py-0.5 text-[0.55rem] not-italic text-muted">
           Esc
         </kbd>
       </Link>

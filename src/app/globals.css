@@ -58,6 +58,7 @@ body {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -65,11 +66,13 @@ body {
 
 /* Soft radar ping on the circuit's active corner marker. */
 @keyframes corner-pulse {
+
   0%,
   100% {
     transform: scale(0.85);
     opacity: 0.3;
   }
+
   50% {
     transform: scale(1.4);
     opacity: 0.08;
@@ -82,6 +85,7 @@ body {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -94,6 +98,7 @@ body {
   from {
     transform: translateY(-100%);
   }
+
   to {
     transform: translateY(100%);
   }
@@ -101,10 +106,12 @@ body {
 
 /* The live indicator in the archive's status bar. */
 @keyframes hud-blink {
+
   0%,
   100% {
     opacity: 0.25;
   }
+
   50% {
     opacity: 1;
   }
@@ -137,41 +144,6 @@ body {
  * back out, pivoting on the anchor point set by its origin utility. */
 .circuit-label {
   scale: calc(1 / var(--circuit-zoom, 1));
-}
-
-/* The hero's bottom row tucks up into the empty space the portrait leaves under
- * the title lines. The pull tracks the portrait's own vw-based size instead of a
- * fixed pixel amount, so it can never climb into the type — `max()` picks the
- * least-negative value, capping the tuck once the gap stops growing. Below md
- * the portrait is size-clamped and there is no slack to reclaim, so the hero
- * stays a plain vertical stack and nothing overlaps the photo. */
-@media (min-width: 768px) {
-  .hero-bottom-tuck {
-    margin-top: max(-175px, calc(24px - 18vw));
-  }
-}
-
-/* The layered hero title ("Web Developer" / "& Designer") must stay a single
- * line each — the photo is absolutely positioned to sit across exactly two
- * lines, so a wrap breaks the whole effect. A flat vw unit doesn't account for
- * the section's fixed horizontal padding, which eats a much bigger share of a
- * narrow phone's width than a wide desktop's, so below md the size is derived
- * from the actual available width (100vw minus the px-5 padding) instead —
- * guaranteed to fit down to a 320px viewport. Desktop already fit the plain
- * vw scale this replaces, so it's restored above md. */
-.hero-title-1 {
-  font-size: clamp(1.75rem, calc((100vw - 2.5rem) / 9), 15rem);
-}
-.hero-title-2 {
-  font-size: clamp(1.6rem, calc((100vw - 2.5rem) / 8), 13.5rem);
-}
-@media (min-width: 768px) {
-  .hero-title-1 {
-    font-size: clamp(2.5rem, 12.5vw, 15rem);
-  }
-  .hero-title-2 {
-    font-size: clamp(2.3rem, 11.5vw, 13.5rem);
-  }
 }
 
 /* Ready to apply once a real cutout photo replaces the intro-teaser placeholder:

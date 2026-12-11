@@ -45,7 +45,7 @@ export function AchievementDossier({
       aria-labelledby={tabId}
       tabIndex={0}
       style={{ "--rarity": RARITY_COLOR_VAR[rarity] } as CSSProperties}
-      className="relative min-h-0 flex-1 overflow-y-auto focus-visible:outline-none"
+      className="relative min-h-0 min-w-0 flex-1 scroll-mt-24 overflow-y-auto focus-visible:outline-none"
     >
       <div
         aria-hidden
@@ -60,7 +60,7 @@ export function AchievementDossier({
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
           transition={{ duration: reduced ? 0.2 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10 md:gap-10 md:px-12 md:py-14"
+          className="relative mx-auto flex max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6 md:gap-10 md:px-12 md:py-14"
         >
           <header className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center gap-3">
@@ -74,13 +74,13 @@ export function AchievementDossier({
               <RarityTag rarity={rarity} className="ml-auto" />
             </div>
 
-            <div className="flex items-start gap-5 md:gap-7">
+            <div className="flex flex-col items-start gap-4 sm:flex-row md:gap-7">
               <AchievementLogo logo={logo} />
               <div className="min-w-0">
                 <p className="font-mono text-[0.58rem] uppercase tracking-[0.22em] text-success">
                   {ACHIEVEMENTS_UNLOCKED_LABEL} · <span className="text-muted">{unlockedOn}</span>
                 </p>
-                <h3 className="mt-3 font-black uppercase leading-[0.94] tracking-[-0.02em] text-foreground text-[clamp(1.75rem,4.2vw,3rem)]">
+                <h3 className="mt-3 break-words font-black uppercase leading-[0.94] tracking-[-0.02em] text-foreground text-[clamp(1.75rem,4.2vw,3rem)]">
                   {title}
                 </h3>
               </div>

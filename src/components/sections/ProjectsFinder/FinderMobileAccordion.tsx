@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, Plus } from "lucide-react";
 import { TechStackRow } from "@/components/shared/TechStackRow";
 import { WebsiteViewer } from "@/components/shared/WebsiteViewer";
@@ -13,6 +13,7 @@ import { FolderIcon } from "./FolderIcon";
  * interactions, so tablets/phones get a plain stacked accordion driven by the
  * same data source. */
 export function FinderMobileAccordion() {
+  const reduced = useReducedMotion();
   const [openId, setOpenId] = useState<string | null>(FINDER_PROJECTS[0].id);
 
   return (
@@ -25,10 +26,11 @@ export function FinderMobileAccordion() {
               type="button"
               onClick={() => setOpenId(isOpen ? null : project.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center gap-4 px-5 py-4 text-left"
+              aria-controls={`project-panel-${project.id}`}
+              className="flex w-full items-center gap-3 px-4 py-4 sm:gap-4 sm:px-6 text-left"
             >
               <FolderIcon className="h-8 w-10 shrink-0" />
-              <span className="flex-1">
+              <span className="min-w-0 flex-1 break-words">
                 <span className="block text-[0.95rem] font-bold leading-tight text-black">
                   {project.folderTitle}
                 </span>
@@ -37,7 +39,7 @@ export function FinderMobileAccordion() {
               <motion.span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10"
                 animate={{ rotate: isOpen ? 135 : 0 }}
-                transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+                transition={{ duration: reduced ? 0 : 0.3, ease: EASE_OUT_EXPO }}
               >
                 <Plus className="h-4 w-4 text-black/60" strokeWidth={2} />
               </motion.span>
@@ -45,11 +47,12 @@ export function FinderMobileAccordion() {
 
             {/* grid-rows expand trick — no height measuring, no clipping */}
             <div
-              className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+              id={`project-panel-${project.id}`}
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-5 px-5 pb-6">
+                <div className="flex flex-col min-w-0 gap-5 px-4 pb-6 sm:px-6">
                   <p className="text-[0.88rem] leading-relaxed text-black/65">{project.overview}</p>
 
                   <ul className="flex list-none flex-col gap-2.5">

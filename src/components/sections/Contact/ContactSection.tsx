@@ -88,10 +88,10 @@ export function ContactSection() {
           {CONTACT_BODY}
         </p>
 
-        <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:mt-16 lg:grid-cols-12 lg:gap-12">
           {/* Email leads, phone follows — the taller card is the hierarchy, so
            * both stay full-size instead of one shrinking into a footnote. */}
-          <div ref={ctaGroupRef} className="flex flex-col gap-4 lg:col-span-7">
+          <div ref={ctaGroupRef} className="flex min-w-0 flex-col gap-4 lg:col-span-7">
             <ContactChannelCta
               label={CONTACT_EMAIL_LABEL}
               value={CONTACT_EMAIL}
@@ -106,7 +106,7 @@ export function ContactSection() {
             />
           </div>
 
-          <div ref={panelRef} className="lg:col-span-5">
+          <div ref={panelRef} className="min-w-0 lg:col-span-5">
             <ContactSignalPanel />
           </div>
         </div>

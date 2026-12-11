@@ -2,149 +2,47 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { TechIcon } from "@/components/icons/TechIcon";
+import { FadeUp, SplitWords } from "@/components/animations/HeroReveal";
 import { Navbar } from "@/components/layout/Navbar";
 import { PORTRAIT_IMAGE } from "@/constants/images";
-import { HERO_TECH_STACK } from "@/data/hero";
+import { HeroActions } from "@/components/buttons/HeroActions";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
-
-function SplitWords({
-  text,
-  delay = 0,
-  stagger = 0.048,
-}: {
-  text: string;
-  delay?: number;
-  stagger?: number;
-}) {
-  const reduced = useReducedMotion();
-  const words = text.split(" ");
-  return (
-    <span aria-label={text}>
-      {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden">
-          <motion.span
-            className="inline-block"
-            initial={reduced ? { opacity: 0 } : { y: "108%", opacity: 0 }}
-            animate={reduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: delay + i * stagger, ease: EXPO_OUT }}
-          >
-            {word}{i < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function FadeUp({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduced ? { opacity: 0 } : { y: 22, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.85, delay, ease: EXPO_OUT }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const PHOTO_SIZE = "clamp(210px, 42vw, 680px)";
-const PHOTO_TOP = "clamp(-3rem, -2.5vw, -1.5rem)";
 
 export function HeroSection() {
   const reduced = useReducedMotion();
 
   return (
-    <section className="w-full md:min-h-dvh bg-white flex flex-col overflow-hidden">
+    <section className="w-full lg:min-h-[min(100svh,64rem)] bg-white flex flex-col overflow-hidden">
 
       <Navbar />
-
-      {/* ── Hero body ──
-       * Below md the section is no longer forced to fill the viewport (that's
-       * what was leaving the dead white gaps above/below the content on tall
-       * phones — `min-h-dvh` demanded a full screen of height this content
-       * never needed, and `justify-center`/`justify-between` just moved the
-       * void around rather than removing it). Mobile now sizes to its content
-       * with plain top-to-bottom flow; desktop keeps the original full-bleed,
-       * spread-out layout (see `.hero-bottom-tuck`, which reclaims that md+ slack). */}
-      <div className="flex flex-col md:flex-1 justify-start md:justify-between gap-6 md:gap-8 px-5 md:px-8 pt-10 pb-10 md:pt-4 md:pb-4">
-
-        {/* Greeting */}
+      <div className="mx-auto flex w-full max-w-[100rem] flex-col lg:flex-1 justify-start lg:justify-between gap-8 px-4 sm:px-6 lg:px-8 py-8 lg:py-4">
         <FadeUp delay={0.18} className="text-center text-[0.88rem] md:text-[0.95rem] font-medium text-black/55">
           <span>👋</span>
           <span className="ml-2">, hi — I&apos;m Hemanth, Building products
             that people love.</span>
         </FadeUp>
-
-        {/* ── Layered title + photo ──────────────────────────────────────────
-         *
-         *  How Bazil's effect works:
-         *
-         *  [z=1]  Line 1  — solid black fill  → behind photo, photo covers it
-         *  [z=2]  Photo   — tall portrait      → middle layer, overlaps both lines
-         *  [z=3]  Line 2  — stroke only (transparent fill) → in FRONT of photo
-         *                   so the stroke outline is visible but photo shows
-         *                   through the letterforms (no fill = see-through)
-         *
-         *  The parent is `position: relative` with `isolation: isolate`.
-         *  Photo is `position: absolute`, centered, tall enough to span both lines.
-         ─────────────────────────────────────────────────────────────────────── */}
         <div
-          className="relative w-full"
-          style={{ isolation: "isolate", minHeight: `calc(${PHOTO_SIZE} + ${PHOTO_TOP})` }}
+          className="relative isolate w-full min-h-[clamp(12rem,40vw,39rem)]"
         >
-          {/* LINE 1 — solid, sits behind photo */}
-          <div className="relative w-full" style={{ zIndex: 1 }}>
+          <div className="relative z-1 w-full">
             <h1
-              className="hero-title-1 font-black text-black leading-[0.88] tracking-[-0.03em] select-none w-full text-center whitespace-nowrap"
+              className="text-[clamp(1.25rem,calc((min(100vw,100rem)_-_2rem)/12),12rem)] sm:text-[clamp(2rem,calc((min(100vw,100rem)_-_4rem)/12),12rem)] font-black text-black leading-[0.88] tracking-[-0.03em] select-none w-full text-center whitespace-nowrap"
             >
-              <SplitWords text="Web Developer" delay={0.26} stagger={0.048} />
+              <SplitWords text="Web App Developer" delay={0.26} stagger={0.048} />
             </h1>
           </div>
-
-          {/* LINE 2 — stroke/outline only, sits in FRONT of photo */}
-          {/*
-           * marginTop pushes it to be tight below line 1 (matching how
-           * the two lines sit flush against each other on Bazil).
-           * The photo's absolute position spans across both.
-           */}
           <div
-            className="relative w-full"
-            style={{ zIndex: 3, marginTop: "0.05em" }}
+            className="relative z-3 mt-[0.05em] w-full"
           >
             <h2
-              className="hero-title-2 font-black leading-[0.88] tracking-[-0.03em] select-none w-full text-center whitespace-nowrap"
-              style={{
-                /* transparent fill + stroke = photo visible through letters */
-                color: "transparent",
-                WebkitTextStroke: "2px black",
-              }}
+              className="text-[clamp(1rem,calc((min(100vw,100rem)_-_2rem)/17.5),12rem)] sm:text-[clamp(2rem,calc((min(100vw,100rem)_-_4rem)/17.5),12rem)] text-transparent [-webkit-text-stroke:1px_black] sm:[-webkit-text-stroke:2px_black] font-black leading-[0.88] tracking-[-0.03em] select-none w-full text-center whitespace-nowrap"
             >
-              <SplitWords text="& Designer" delay={0.4} stagger={0.052} />
+              <SplitWords text="& Mobile App Developer" delay={0.4} stagger={0.052} />
             </h2>
           </div>
-
-          {/* PHOTO — absolute, centered, sized to the cutout's real aspect ratio so nothing crops */}
           <motion.div
-            className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
-            style={{
-              zIndex: 2,
-              width: PHOTO_SIZE,
-              aspectRatio: "1261 / 1247",
-              top: PHOTO_TOP,
-            }}
+            className="pointer-events-none absolute left-1/2 top-[clamp(-3rem,-2.5vw,-1.5rem)] z-2 aspect-[1261/1247] w-[clamp(210px,42vw,680px)] max-w-full -translate-x-1/2"
             initial={reduced ? { opacity: 0 } : { scale: 1.06, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.1, delay: 0.38, ease: EXPO_OUT }}
@@ -163,96 +61,23 @@ export function HeroSection() {
           </motion.div>
 
         </div>
-
-        {/* ── Bottom row ── */}
-        <div className="hero-bottom-tuck flex flex-col gap-4 mt-10">
-
-          {/* Tagline + tech stack */}
+        <div className="flex flex-col gap-6">
           <FadeUp delay={0.66} className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
-            <p className="text-[0.95rem] md:text-base font-semibold text-black">
-              📍 Tamil Nadu, India
-            </p>
-            <p className="max-w-sm text-[0.82rem] md:text-[0.88rem] font-medium text-black/55 leading-snug">
-              I build high-performance websites, SaaS platforms, and mobile apps with a focus on design, speed, and user experience.
-            </p>
-          </FadeUp>
-
-          {/* CTA buttons + tech stack */}
-          <FadeUp delay={0.8} className="relative flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4 sm:flex-wrap">
-
-            {/* PRIMARY — View Projects */}
-            <motion.a
-              href="#work"
-              className="group relative overflow-hidden flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-black text-white text-[0.88rem] font-semibold tracking-wide select-none"
-              style={{ boxShadow: "0 0 0 1px rgba(255,255,255,0.08) inset, 0 8px 32px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.18)" }}
-              whileHover={{ scale: 1.03, boxShadow: "0 0 0 1px rgba(255,255,255,0.12) inset, 0 12px 40px rgba(0,0,0,0.32), 0 0 28px rgba(0,0,0,0.14)" }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            >
-              {/* shimmer sweep */}
-              <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-              {/* subtle top highlight */}
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-              <span className="relative z-10">View Projects</span>
-              {/* arrow icon */}
-              <span className="relative z-10 flex items-center justify-center w-6 h-6 rounded-lg bg-white/10 group-hover:bg-white/20 transition-colors duration-200">
-                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                  <path d="M2 9L9 2M9 2H4M9 2V7" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </motion.a>
-
-            {/* Scroll indicator — mouse shell, centered between the two buttons.
-                A pointer-device affordance, and the CTAs stack full-width on
-                phones, so it only appears once the row is side-by-side. */}
-            <motion.div
-              className="hidden sm:flex items-center"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.1, ease: EXPO_OUT }}
-            >
-              {/* Mouse shell */}
-              <div className="relative flex items-start justify-center w-[1.35rem] h-[2.1rem] rounded-full border-[1.5px] border-black/25">
-                {/* Scrolling dot */}
-                <motion.span
-                  className="w-[3px] h-[6px] rounded-full bg-black/40 mt-[5px]"
-                  animate={{ y: [0, 7, 0], opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                />
-              </div>
-            </motion.div>
-
-            {/* SECONDARY — Let's Talk */}
-            <motion.a
-              href="#contact"
-              className="group relative overflow-hidden flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-black text-[0.88rem] font-semibold tracking-wide select-none bg-white"
-              style={{ boxShadow: "0 0 0 1.5px rgba(0,0,0,0.12) inset, 0 4px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.06)" }}
-              whileHover={{ scale: 1.03, boxShadow: "0 0 0 1.5px rgba(0,0,0,0.2) inset, 0 8px 28px rgba(0,0,0,0.11)" }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            >
-              {/* shimmer sweep */}
-              <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-black/[0.04] to-transparent" />
-              <span className="relative z-10">Let&apos;s Talk</span>
-              {/* pulse dot */}
-              <span className="relative z-10 flex items-center justify-center w-6 h-6 rounded-lg bg-black/[0.05] group-hover:bg-black/[0.09] transition-colors duration-200">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-              </span>
-            </motion.a>
-
-            {/* Tech stack pill — pinned to the right; only shown once there's room beside the centered CTAs */}
-            <div className="absolute right-0 hidden lg:flex items-center gap-3 px-4 py-2 rounded-full border border-black/10 bg-black/[0.03]">
-              {HERO_TECH_STACK.map((tech, i) => (
-                <span key={tech} className="flex items-center gap-3">
-                  <TechIcon name={tech} size="sm" variant="plain" />
-                  {i < HERO_TECH_STACK.length - 1 && <span className="w-px h-3 bg-black/15 inline-block" />}
-                </span>
-              ))}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <p className="text-[0.95rem] md:text-base font-semibold text-black">
+                📍 Tamil Nadu, India
+              </p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-black/15 px-3 py-1 text-[0.78rem] md:text-[0.82rem] font-semibold text-black">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-green-500" />
+                Freelancer · Available for new work
+              </p>
             </div>
+            <p className="max-w-sm text-[0.82rem] md:text-[0.88rem] font-medium text-black/55 leading-snug">
+              I&apos;m a freelance developer building high-performance web apps, mobile apps, and IoT solutions with a focus on design, speed, and user experience.
+            </p>
           </FadeUp>
+
+          <HeroActions />
 
         </div>
 

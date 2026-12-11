@@ -18,7 +18,7 @@ export function SocialLinks({ className = "" }: SocialLinksProps) {
             href={link.href}
             target="_blank"
             rel="noreferrer noopener"
-            className="group inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-secondary transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:text-accent"
+            className="group inline-flex min-h-11 items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-secondary transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:text-accent"
           >
             {link.label}
             <ArrowUpRight

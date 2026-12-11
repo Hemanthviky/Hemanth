@@ -46,7 +46,7 @@ export function WebsiteViewer({
   if (storeUrl) {
     return (
       <div
-        className={`flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl border border-black/10 bg-[#F5F4F0] px-6 text-center ${className}`}
+        className={`flex min-h-48 sm:aspect-video w-full flex-col items-center justify-center gap-3 py-6 rounded-xl border border-black/10 bg-[#F5F4F0] px-6 text-center ${className}`}
       >
         <Smartphone className="h-8 w-8 text-black/30" strokeWidth={1.5} />
         <div>
@@ -70,7 +70,7 @@ export function WebsiteViewer({
   if (!urls || urls.length === 0) {
     return (
       <div
-        className={`flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/15 bg-black/[0.02] text-black/30 ${className}`}
+        className={`flex min-h-48 sm:aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/15 bg-black/[0.02] text-black/30 ${className}`}
       >
         <Globe className="h-8 w-8" strokeWidth={1.5} />
         <span className="text-[0.72rem] font-medium uppercase tracking-[0.14em]">{unavailableLabel}</span>
@@ -81,7 +81,7 @@ export function WebsiteViewer({
   const activeUrl = urls[activeIndex] ?? urls[0];
 
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
+    <div className={`flex min-w-0 flex-col gap-2 ${className}`}>
       {urls.length > 1 && (
         <div className="flex flex-wrap gap-1.5">
           {urls.map((url, i) => (
@@ -89,7 +89,7 @@ export function WebsiteViewer({
               key={url}
               type="button"
               onClick={() => setActiveIndex(i)}
-              className={`rounded-full border px-3 py-1 text-[0.68rem] font-medium transition-colors duration-150 ${
+              className={`min-h-11 max-w-full break-all rounded-full border px-3 py-1 text-[0.68rem] font-medium transition-colors duration-150 ${
                 i === activeIndex
                   ? "border-amber-400 bg-amber-400/15 text-black"
                   : "border-black/10 text-black/50 hover:bg-black/[0.04]"
@@ -109,7 +109,7 @@ export function WebsiteViewer({
             <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
           </span>
-          <span className="flex-1 truncate rounded-md bg-black/[0.04] px-3 py-1 text-center text-[0.68rem] font-medium text-black/50">
+          <span className="min-w-0 flex-1 truncate rounded-md bg-black/[0.04] px-3 py-1 text-center text-[0.68rem] font-medium text-black/50">
             {getHostname(activeUrl)}
           </span>
           <a
@@ -117,13 +117,13 @@ export function WebsiteViewer({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${title} in a new tab`}
-            className="shrink-0 text-black/40 transition-colors duration-150 hover:text-black/70"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-black/40 transition-colors duration-150 hover:text-black/70"
             {...linkProps}
           >
             <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
           </a>
         </div>
-        <div className="relative aspect-video w-full bg-white">
+        <div className="relative h-80 w-full bg-white sm:h-96 lg:aspect-video lg:h-auto">
           <iframe
             key={activeUrl}
             src={activeUrl}

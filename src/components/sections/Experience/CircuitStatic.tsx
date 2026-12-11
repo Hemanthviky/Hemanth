@@ -6,10 +6,10 @@ import { CircuitStopList } from "./CircuitStopList";
  * with every stop readable at once instead of scrubbed past. */
 export function CircuitStatic() {
   return (
-    <div className="mx-auto hidden max-w-6xl px-5 py-20 md:px-8 md:py-28 motion-reduce:block">
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24 lg:[@media(min-height:700px)_and_(pointer:fine)]:hidden motion-reduce:!block">
       <CircuitHeader />
 
-      <div className="circuit-stage mt-12 flex h-[min(60vh,32rem)] items-center justify-center">
+      <div className="circuit-stage mt-12 flex h-[clamp(12rem,50vw,32rem)] items-center justify-center">
         <CircuitMap mode="static" />
       </div>
 

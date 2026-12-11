@@ -26,7 +26,7 @@ import type { CircuitStopState } from "@/types/experience";
 
 /** The lap is a motion piece end to end: with motion turned down the whole
  * scroll rig stays uninitialised and the static stop list takes over. */
-const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
+const MOTION_QUERY = "(min-width: 1024px) and (min-height: 700px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 interface IPathPoint {
   x: number;

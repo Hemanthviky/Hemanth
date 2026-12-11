@@ -15,11 +15,11 @@ export function ContactStatusRow() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
           </span>
         </span>
-        <span className="flex flex-col">
+        <span className="flex min-w-0 flex-col">
           <span className="font-mono text-[0.58rem] uppercase leading-none tracking-[0.2em] text-muted">
             Availability
           </span>
-          <span className="mt-1.5 text-[0.85rem] leading-none text-foreground">{CONTACT_AVAILABILITY}</span>
+          <span className="mt-1.5 text-[0.85rem] leading-snug text-foreground">{CONTACT_AVAILABILITY}</span>
         </span>
       </li>
 
@@ -27,11 +27,11 @@ export function ContactStatusRow() {
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
           <MapPin aria-hidden className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
         </span>
-        <span className="flex flex-col">
+        <span className="flex min-w-0 flex-col">
           <span className="font-mono text-[0.58rem] uppercase leading-none tracking-[0.2em] text-muted">
             Location
           </span>
-          <span className="mt-1.5 text-[0.85rem] leading-none text-foreground">{SITE_LOCATION}</span>
+          <span className="mt-1.5 text-[0.85rem] leading-snug text-foreground">{SITE_LOCATION}</span>
         </span>
       </li>
 
@@ -39,11 +39,11 @@ export function ContactStatusRow() {
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
           <Clock aria-hidden className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
         </span>
-        <span className="flex flex-col">
+        <span className="flex min-w-0 flex-col">
           <span className="font-mono text-[0.58rem] uppercase leading-none tracking-[0.2em] text-muted">
             Response Time
           </span>
-          <span className="mt-1.5 text-[0.85rem] leading-none text-foreground">{CONTACT_RESPONSE_TIME}</span>
+          <span className="mt-1.5 text-[0.85rem] leading-snug text-foreground">{CONTACT_RESPONSE_TIME}</span>
         </span>
       </li>
     </ul>
