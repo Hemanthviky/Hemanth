@@ -48,8 +48,7 @@ export function AboutIntro() {
       <StrokeHeadline
         text={ABOUT_HEADLINE}
         strokeWords={ABOUT_HEADLINE_STROKE_WORDS}
-        className="font-black leading-[0.94] tracking-[-0.03em]"
-        style={{ fontSize: "clamp(2.4rem, 6.8vw, 5rem)" }}
+        className="break-words text-[clamp(2rem,6.8vw,4rem)] font-black leading-[0.94] tracking-[-0.03em]"
       />
     </div>
   );

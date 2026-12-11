@@ -28,7 +28,7 @@ export function CircuitLap() {
   const panel = getCircuitPanel(activeIndex);
 
   return (
-    <div ref={sectionRef} className="relative h-[440svh] motion-reduce:hidden">
+    <div ref={sectionRef} className="relative hidden h-[440svh] lg:[@media(min-height:700px)_and_(pointer:fine)]:block motion-reduce:!hidden">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* Below lg the map is limited by width, so the padding costs it no
          * size at all — it only lifts the circuit clear of the taller card. */}

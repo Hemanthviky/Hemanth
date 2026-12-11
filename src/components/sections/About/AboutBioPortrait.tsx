@@ -88,7 +88,7 @@ export function AboutBioPortrait() {
           </div>
 
           {/* ── Portrait column ── */}
-          <div className="relative mt-4 md:col-span-5 md:mt-0 md:-ml-16 lg:-ml-24">
+          <div className="relative mx-auto mt-4 w-full max-w-md md:col-span-5 md:mt-0 ">
             <div ref={imageRef} className="relative aspect-[3/4] w-full overflow-hidden border border-black/10">
               <Image
                 src={PORTRAIT_IMAGE.src}

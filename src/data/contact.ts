@@ -16,7 +16,7 @@ export const CONTACT_AVAILABILITY = "Available for new work";
 
 export const CONTACT_RESPONSE_TIME = "Replies within a day";
 
-export const FOOTER_TAGLINE = "Full-stack developer building fast, considered web and mobile products.";
+export const FOOTER_TAGLINE = "Freelance web and mobile app developer building fast, considered products.";
 
 export const FOOTER_NAV_LABEL = "Navigate";
 

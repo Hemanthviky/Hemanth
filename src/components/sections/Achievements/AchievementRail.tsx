@@ -41,7 +41,7 @@ export function AchievementRail({
         role="tablist"
         aria-orientation="vertical"
         aria-label={ACHIEVEMENTS_ROSTER_LABEL}
-        className="flex min-h-0 flex-col gap-1 overflow-y-auto pb-6 pr-2"
+        className="flex max-h-80 min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain lg:max-h-none pb-6 pr-2"
       >
         {achievements.map((achievement, index) => (
           <AchievementRailRow

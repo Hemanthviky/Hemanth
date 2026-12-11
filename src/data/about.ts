@@ -7,7 +7,7 @@ export const ABOUT_HEADLINE = "Turning Ideas into Meaningful Digital Experiences
 export const ABOUT_HEADLINE_STROKE_WORDS = ["Meaningful"];
 
 export const ABOUT_BIO_PARAGRAPHS = [
-  "I'm Hemanth N, a Full-Stack Developer with a background in Artificial Intelligence and Data Science. I enjoy building modern web applications that combine clean design, strong performance, and practical solutions for real-world problems.",
+  "I'm Hemanth N, a freelance software developer with a background in Artificial Intelligence and Data Science. I build web apps with React and Next.js, cross-platform mobile apps with Flutter, and IoT solutions on Raspberry Pi and ESP32 that connect hardware to software.",
   "My journey started with a curiosity for how technology can simplify everyday challenges. Since then, I've focused on creating applications that are intuitive, scalable, and user-centric. Whether it's developing responsive interfaces, integrating APIs, or implementing AI-powered features, I enjoy bringing ideas to life through thoughtful engineering.",
 ];
 
@@ -29,7 +29,8 @@ export const ABOUT_QUICK_FACTS: IQuickFact[] = [
 
 export const ABOUT_FOCUS_AREAS = [
   "AI Applications",
-  "Full-Stack Development",
+  "Web & Mobile Apps",
+  "IoT Solutions",
   "UI/UX",
   "Web Technologies",
 ];
